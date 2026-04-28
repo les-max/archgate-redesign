@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Archgate Media</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,opsz,wght@0,8..144,400..800;1,8..144,400..800&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Alegreya+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg:          oklch(95%  0.012  82);
+      --bg-tint:     oklch(92%  0.018  82);
+      --text:        oklch(22%  0.018  65);
+      --text-muted:  oklch(52%  0.015  70);
+      --accent:      oklch(34%  0.09  158);
+      --accent-mid:  oklch(42%  0.08  158);
+      --accent-lt:   oklch(88%  0.04  150);
+      --gold:        oklch(60%  0.10   75);
+      --rule:        oklch(83%  0.014  80);
+
+      --font-display: 'EB Garamond', Georgia, serif;
+      --font-body:    'Spectral', Georgia, serif;
+      --font-ui:      'Alegreya Sans', system-ui, sans-serif;
+
+      --sp-xs:   4px;
+      --sp-sm:   8px;
+      --sp-md:  16px;
+      --sp-lg:  24px;
+      --sp-xl:  48px;
+      --sp-2xl: 80px;
+      --sp-3xl: 128px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 18px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HEADER ─────────────────────────────────────── */
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px var(--sp-xl);
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .site-logo {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .site-logo img {
+      max-height: 64px;
+      width: auto;
+      display: block;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-xl);
+      list-style: none;
+    }
+
+    .site-nav a {
+      font-family: var(--font-ui);
+      font-size: 0.8125rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .site-nav a:hover { color: var(--accent); }
+    .site-nav a[aria-current="page"] { color: var(--accent); }
+
+    .nav-cta {
+      color: var(--bg) !important;
+      background: var(--accent);
+      padding: 9px 22px;
+      transition: background 0.2s ease !important;
+    }
+
+    .nav-cta:hover { background: var(--accent-mid) !important; }
+
+    /* ── FOOTER ─────────────────────────────────────── */
+
+    .site-footer {
+      padding: var(--sp-xl);
+      border-top: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-lg);
+    }
+
+    .footer-logo {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      opacity: 0.6;
+    }
+
+    .footer-logo img {
+      max-height: 44px;
+      width: auto;
+      display: block;
+    }
+
+    .footer-tagline {
+      font-family: var(--font-display);
+      font-size: 0.9375rem;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    .footer-copy {
+      font-family: var(--font-ui);
+      font-size: 0.6875rem;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      opacity: 0.55;
+    }
+
+    /* ── CONTACT LAYOUT ─────────────────────────────── */
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .contact-content {
+      padding: var(--sp-3xl) var(--sp-2xl) var(--sp-3xl) var(--sp-xl);
+    }
+
+    .section-label {
+      font-family: var(--font-ui);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: var(--sp-lg);
+      display: block;
+    }
+
+    .contact-headline {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      font-weight: 400;
+      line-height: 0.95;
+      color: var(--text);
+      margin-bottom: var(--sp-xl);
+      font-optical-sizing: auto;
+      letter-spacing: -0.01em;
+    }
+
+    .contact-headline em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .contact-intro {
+      font-size: 1.0625rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--text-muted);
+      max-width: 50ch;
+      margin-bottom: var(--sp-lg);
+    }
+
+    .contact-email-link {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-optical-sizing: auto;
+      color: var(--accent);
+      text-decoration: none;
+      display: inline-block;
+      margin-bottom: var(--sp-2xl);
+      padding-bottom: 2px;
+      border-bottom: 1px solid var(--accent-lt);
+      transition: border-color 0.2s ease;
+    }
+
+    .contact-email-link:hover { border-color: var(--accent); }
+
+    /* ── OR DIVIDER ─────────────────────────────────── */
+
+    .contact-or {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-md);
+      margin-bottom: var(--sp-xl);
+    }
+
+    .contact-or::before,
+    .contact-or::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+
+    .contact-or span {
+      font-family: var(--font-ui);
+      font-size: 0.6875rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      opacity: 0.7;
+    }
+
+    /* ── FORM ───────────────────────────────────────── */
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-xl);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-xl);
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-sm);
+    }
+
+    .form-label {
+      font-family: var(--font-ui);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .form-input,
+    .form-textarea,
+    .form-select {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--rule);
+      padding: var(--sp-sm) 0;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease;
+      width: 100%;
+      border-radius: 0;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: var(--text-muted);
+      opacity: 0.45;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus,
+    .form-select:focus {
+      border-color: var(--accent);
+    }
+
+    .form-textarea {
+      resize: none;
+      min-height: 100px;
+      line-height: 1.65;
+    }
+
+    .form-select {
+      cursor: pointer;
+    }
+
+    .form-select-wrap {
+      position: relative;
+    }
+
+    .form-select-wrap::after {
+      content: '↓';
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      pointer-events: none;
+      font-family: var(--font-ui);
+    }
+
+    .form-submit {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-md);
+      font-family: var(--font-ui);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: var(--accent);
+      border: none;
+      padding: 16px 40px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      width: fit-content;
+      margin-top: var(--sp-sm);
+    }
+
+    .form-submit:hover { background: var(--accent-mid); }
+
+    /* ── CONTACT IMAGE ──────────────────────────────── */
+
+    .contact-image {
+      position: sticky;
+      top: 61px;
+      height: calc(100vh - 61px);
+      overflow: hidden;
+    }
+
+    .contact-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /* ── RESPONSIVE ─────────────────────────────────── */
+
+    @media (max-width: 960px) {
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-image {
+        position: relative;
+        top: auto;
+        height: 50vw;
+        min-height: 280px;
+        order: -1;
+      }
+
+      .contact-content {
+        padding: var(--sp-2xl) var(--sp-xl);
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: var(--sp-xl);
+      }
+
+      .site-footer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 600px) {
+      :root {
+        --sp-xl:  24px;
+        --sp-2xl: 48px;
+        --sp-3xl: 72px;
+      }
+
+      .site-header {
+        flex-direction: column;
+        gap: var(--sp-md);
+        padding: var(--sp-md) var(--sp-lg);
+        text-align: center;
+      }
+
+      .site-nav { flex-wrap: wrap; justify-content: center; gap: var(--sp-md); }
+    }
+
+    /* ── ENTRANCE ANIMATIONS ────────────────────────── */
+
+    @media (prefers-reduced-motion: no-preference) {
+      .section-label,
+      .contact-headline,
+      .contact-intro,
+      .contact-email-link {
+        opacity: 0;
+        transform: translateY(18px);
+        animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      .section-label        { animation-delay: 0.10s; }
+      .contact-headline     { animation-delay: 0.25s; }
+      .contact-intro        { animation-delay: 0.40s; }
+      .contact-email-link   { animation-delay: 0.52s; }
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a href="index.html" class="site-logo">
+      <img src="https://images.squarespace-cdn.com/content/v1/68e1646e70eecc6c8deb6b4d/d756eb36-0b9f-4ae5-9a39-b965d0ba336c/ArchGateMedia_Logo.png?format=300w" alt="Archgate Media">
+    </a>
+    <nav>
+      <ul class="site-nav">
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+        <li><a href="https://ctct.me/archgate-media" class="nav-cta">Get Started</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- CONTACT -->
+  <div class="contact-layout">
+    <div class="contact-content">
+      <span class="section-label">Get in Touch</span>
+      <h1 class="contact-headline">
+        Let's Start<br>
+        a <em>Conversation</em>
+      </h1>
+      <p class="contact-intro">We'd love to hear more about what's on your mind. We love partnering with churches and ministries to make you proud of your online presence — and reach your people with clarity and conviction.</p>
+      <a href="mailto:hello@archgate.media" class="contact-email-link">hello@archgate.media</a>
+
+      <div class="contact-or">
+        <span>or fill out the form below</span>
+      </div>
+
+      <form class="contact-form" action="mailto:hello@archgate.media" method="post" enctype="text/plain">
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label" for="name">Name</label>
+            <input class="form-input" type="text" id="name" name="name" placeholder="Your name" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="email">Email</label>
+            <input class="form-input" type="email" id="email" name="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="org">Organization</label>
+          <input class="form-input" type="text" id="org" name="organization" placeholder="Your church, ministry, or organization">
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="interest">I'm interested in&hellip;</label>
+          <div class="form-select-wrap">
+            <select class="form-select" id="interest" name="interest">
+              <option value="">Select a service</option>
+              <option value="consultation">Digital Outreach Consultation</option>
+              <option value="social">Social Media Management</option>
+              <option value="seo">SEO Set-Up &amp; Maintenance</option>
+              <option value="branding">Branding Package</option>
+              <option value="website">Website UX Rebuild</option>
+              <option value="photography">On-site Photography</option>
+              <option value="other">Not sure yet — let's talk</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="message">Tell us about your situation</label>
+          <textarea class="form-textarea" id="message" name="message" rows="5" placeholder="What are you working on? Where are you stuck? What's the dream?"></textarea>
+        </div>
+        <button class="form-submit" type="submit">Send Message &rarr;</button>
+      </form>
+    </div>
+
+    <div class="contact-image">
+      <img
+        src="https://images.squarespace-cdn.com/content/v1/68e1646e70eecc6c8deb6b4d/1765424012401-ZXHB1ZKH74YI35E2DEPB/unsplash-image-aWf7mjwwJJo.jpg"
+        alt="A welcoming gathering space"
+        loading="eager"
+      >
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <a href="index.html" class="footer-logo">
+      <img src="https://images.squarespace-cdn.com/content/v1/68e1646e70eecc6c8deb6b4d/d756eb36-0b9f-4ae5-9a39-b965d0ba336c/ArchGateMedia_Logo.png?format=300w" alt="Archgate Media">
+    </a>
+    <p class="footer-tagline">Inspiring your people. Elevating your mission.</p>
+    <p class="footer-copy">&copy; 2025 Archgate Media</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Archgate Media</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,opsz,wght@0,8..144,400..800;1,8..144,400..800&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Alegreya+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg:          oklch(95%  0.012  82);
+      --bg-tint:     oklch(92%  0.018  82);
+      --text:        oklch(22%  0.018  65);
+      --text-muted:  oklch(52%  0.015  70);
+      --accent:      oklch(34%  0.09  158);
+      --accent-mid:  oklch(42%  0.08  158);
+      --accent-lt:   oklch(88%  0.04  150);
+      --gold:        oklch(60%  0.10   75);
+      --rule:        oklch(83%  0.014  80);
+
+      --font-display: 'EB Garamond', Georgia, serif;
+      --font-body:    'Spectral', Georgia, serif;
+      --font-ui:      'Alegreya Sans', system-ui, sans-serif;
+
+      --sp-xs:   4px;
+      --sp-sm:   8px;
+      --sp-md:  16px;
+      --sp-lg:  24px;
+      --sp-xl:  48px;
+      --sp-2xl: 80px;
+      --sp-3xl: 128px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 18px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HEADER ─────────────────────────────────────── */
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px var(--sp-xl);
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .site-logo {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .site-logo img {
+      max-height: 64px;
+      width: auto;
+      display: block;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-xl);
+      list-style: none;
+    }
+
+    .site-nav a {
+      font-family: var(--font-ui);
+      font-size: 0.8125rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .site-nav a:hover { color: var(--accent); }
+    .site-nav a[aria-current="page"] { color: var(--accent); }
+
+    .nav-cta {
+      color: var(--bg) !important;
+      background: var(--accent);
+      padding: 9px 22px;
+      transition: background 0.2s ease !important;
+    }
+
+    .nav-cta:hover { background: var(--accent-mid) !important; }
+
+    /* ── SHARED ─────────────────────────────────────── */
+
+    .ruled {
+      border: none;
+      border-top: 1px solid var(--rule);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: var(--sp-3xl) var(--sp-xl);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: var(--font-ui);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: var(--sp-xl);
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 3.5vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.12;
+      color: var(--text);
+      font-optical-sizing: auto;
+    }
+
+    .italic { font-style: italic; color: var(--accent); }
+
+    .services-bg {
+      background: var(--bg-tint);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* ── CTA BAND ───────────────────────────────────── */
+
+    .cta-band {
+      background: var(--accent);
+      padding: var(--sp-3xl) var(--sp-xl);
+      text-align: center;
+    }
+
+    .cta-band .section-label {
+      color: var(--accent-lt);
+      margin-bottom: var(--sp-lg);
+    }
+
+    .cta-band h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 4vw, 3.75rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--bg);
+      line-height: 1.2;
+      margin-bottom: var(--sp-2xl);
+      font-optical-sizing: auto;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      font-family: var(--font-ui);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--bg);
+      padding: 18px 48px;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .cta-btn:hover { background: var(--accent-lt); }
+
+    /* ── FOOTER ─────────────────────────────────────── */
+
+    .site-footer {
+      padding: var(--sp-xl);
+      border-top: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-lg);
+    }
+
+    .footer-logo {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      opacity: 0.6;
+    }
+
+    .footer-logo img {
+      max-height: 44px;
+      width: auto;
+      display: block;
+    }
+
+    .footer-tagline {
+      font-family: var(--font-display);
+      font-size: 0.9375rem;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    .footer-copy {
+      font-family: var(--font-ui);
+      font-size: 0.6875rem;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      opacity: 0.55;
+    }
+
+    /* ── ABOUT HERO ─────────────────────────────────── */
+
+    .about-hero {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      min-height: 82vh;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .about-hero-content {
+      padding: var(--sp-3xl) var(--sp-2xl) var(--sp-3xl) var(--sp-xl);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .about-hero-content .section-label {
+      margin-bottom: var(--sp-lg);
+    }
+
+    .about-headline {
+      font-family: var(--font-display);
+      font-size: clamp(4.5rem, 8vw, 9.5rem);
+      font-weight: 400;
+      line-height: 0.92;
+      color: var(--text);
+      margin-bottom: var(--sp-2xl);
+      font-optical-sizing: auto;
+      letter-spacing: -0.01em;
+    }
+
+    .about-headline em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .about-body-text p {
+      font-size: 1.0625rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--text-muted);
+      max-width: 54ch;
+      margin-bottom: var(--sp-lg);
+    }
+
+    .about-body-text p:first-child {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.6;
+      font-optical-sizing: auto;
+    }
+
+    .about-hero-image {
+      overflow: hidden;
+    }
+
+    .about-hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /* ── PULL QUOTE ─────────────────────────────────── */
+
+    .pull-quote {
+      background: var(--bg-tint);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: var(--sp-3xl) var(--sp-xl);
+      text-align: center;
+    }
+
+    .pull-quote p {
+      font-family: var(--font-display);
+      font-size: clamp(1.375rem, 2.2vw, 2.0625rem);
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--text);
+      max-width: 58ch;
+      margin: 0 auto;
+      font-optical-sizing: auto;
+    }
+
+    /* ── TEAM ───────────────────────────────────────── */
+
+    .team-header {
+      margin-bottom: var(--sp-2xl);
+      padding-bottom: var(--sp-xl);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .team-header .section-label {
+      margin-bottom: var(--sp-md);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--sp-xl) var(--sp-2xl);
+      list-style: none;
+    }
+
+    .team-photo {
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      margin-bottom: var(--sp-lg);
+    }
+
+    .team-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .team-member:hover .team-photo img {
+      transform: scale(1.03);
+    }
+
+    .team-role {
+      font-family: var(--font-ui);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: var(--sp-sm);
+    }
+
+    .team-name {
+      font-family: var(--font-display);
+      font-size: 1.4375rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: var(--sp-md);
+      font-optical-sizing: auto;
+    }
+
+    .team-bio {
+      font-size: 0.9375rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--text-muted);
+    }
+
+    /* ── PRICING ────────────────────────────────────── */
+
+    .pricing-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-xl);
+      align-items: end;
+      margin-bottom: var(--sp-2xl);
+      padding-bottom: var(--sp-xl);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .pricing-header-sub {
+      font-family: var(--font-display);
+      font-size: 1.0625rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.6;
+      align-self: end;
+    }
+
+    .pricing-list {
+      list-style: none;
+    }
+
+    .pricing-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--sp-xl);
+      padding: var(--sp-xl) 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .pricing-item-left {
+      flex: 1;
+    }
+
+    .pricing-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 1.8vw, 1.5625rem);
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: var(--sp-sm);
+      font-optical-sizing: auto;
+    }
+
+    .pricing-desc {
+      font-size: 0.9375rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--text-muted);
+      max-width: 60ch;
+    }
+
+    .pricing-price {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold);
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .pricing-footer {
+      margin-top: var(--sp-2xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-md);
+    }
+
+    .pricing-note {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--text-muted);
+    }
+
+    .pricing-contact-link {
+      font-family: var(--font-ui);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-sm);
+      transition: color 0.2s ease;
+    }
+
+    .pricing-contact-link:hover { color: var(--accent-mid); }
+
+    /* ── RESPONSIVE ─────────────────────────────────── */
+
+    @media (max-width: 960px) {
+      .about-hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .about-hero-image {
+        height: 55vw;
+        min-height: 280px;
+        order: -1;
+      }
+
+      .about-hero-content {
+        padding: var(--sp-2xl) var(--sp-xl);
+      }
+
+      .team-grid {
+        grid-template-columns: 1fr;
+        gap: var(--sp-2xl);
+      }
+
+      .team-photo {
+        aspect-ratio: 3/2;
+      }
+
+      .pricing-header {
+        grid-template-columns: 1fr;
+      }
+
+      .pricing-item {
+        flex-direction: column;
+        gap: var(--sp-sm);
+      }
+
+      .pricing-price {
+        font-size: 1.25rem;
+      }
+
+      .site-footer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 600px) {
+      :root {
+        --sp-xl:  24px;
+        --sp-2xl: 48px;
+        --sp-3xl: 72px;
+      }
+
+      .site-header {
+        flex-direction: column;
+        gap: var(--sp-md);
+        padding: var(--sp-md) var(--sp-lg);
+        text-align: center;
+      }
+
+      .site-nav { flex-wrap: wrap; justify-content: center; gap: var(--sp-md); }
+    }
+
+    /* ── ENTRANCE ANIMATIONS ────────────────────────── */
+
+    @media (prefers-reduced-motion: no-preference) {
+      .about-hero-content .section-label,
+      .about-headline,
+      .about-body-text {
+        opacity: 0;
+        transform: translateY(18px);
+        animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      .about-hero-content .section-label { animation-delay: 0.10s; }
+      .about-headline                    { animation-delay: 0.25s; }
+      .about-body-text                   { animation-delay: 0.42s; }
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a href="index.html" class="site-logo">
+      <img src="https://images.squarespace-cdn.com/content/v1/68e1646e70eecc6c8deb6b4d/d756eb36-0b9f-4ae5-9a39-b965d0ba336c/ArchGateMedia_Logo.png?format=300w" alt="Archgate Media">
+    </a>
+    <nav>
+      <ul class="site-nav">
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://ctct.me/archgate-media" class="nav-cta">Get Started</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ABOUT HERO -->
+  <section class="about-hero">
+    <div class="about-hero-content">
+      <p class="section-label">Our Story</p>
+      <h1 class="about-headline">
+        Inspiration.<br>
+        <em>Beauty.</em>
+      </h1>
+      <div class="about-body-text">
+        <p>If you've ever sat in a beautiful building with arches and windows, perhaps you've seen the sun break through and light up the room in a way that brings unique illumination. If you stare long enough, your heart might swell with the beauty. A deep breath. Gratitude. The feeling of a sacred moment.</p>
+        <p>At Archgate Media, we hope to bring about the same kind of inspiration — elevating your leadership vision into a movement that draws people in. Through brand clarification, strategic messaging, and intentional deployment of a digital presence, we want to bring unique illumination to your mission.</p>
+      </div>
+    </div>
+    <div class="about-hero-image">
+      <img
+        src="https://images.squarespace-cdn.com/content/v1/68e1646e70eecc6c8deb6b4d/1765405003327-C9I000DS4DLM4V5OCTEL/unsplash-image--0gBnnMdQPw.jpg"
+        alt="Light streaming through arched windows"
+        loading="eager"
+      >
+    </div>
+  </section>
+
+  <!-- PULL QUOTE -->
+  <blockquote class="pull-quote">
+    <p>"Whether you're a church, a non-profit, or a small business, we want to partner with you — to put your mission on display and draw people into your vision."</p>
+  </blockquote>
+
+  <hr class="ruled">
+
+  <!-- TEAM -->
+  <section class="section">
+    <div class="team-header">
+      <p class="section-label">The People</p>
+      <h2 class="section-heading">Our <span class="italic">Team</span></h2>
+    </div>
+    <ul class="team-grid">
+      <li class="team-member">
+        <div class="team-photo">
+          <img
+            src="https://images.squarespace-cdn.com/content/v1/68e1646e70eecc6c8deb6b4d/73599f0f-97ed-4142-8d1d-74457d669816/Deatherage2023-55.jpg"
+            alt="Jonathan Deatherage"
+            loading="lazy"
+          >
+        </div>
+        <p class="team-role">Founder &amp; Consultant</p>
+        <h3 class="team-name">Jonathan Deatherage</h3>
+        <p class="team-bio">After graduating from Dallas Theological Seminary in 2011 with an MA in Media &amp; Communications and an MA in Biblical Studies, Jonathan led communication teams across the church and non-profit world — clarifying core messaging, reaching donors, and facilitating the kind of interdepartmental collaboration that makes organizations actually move.</p>
+      </li>
+      <li class="team-member">
+        <div class="team-photo">
+          <img
+            src="https://images.squarespace-cdn.com/content/v1/68e1646e70eecc6c8deb6b4d/41394cdb-c593-4eed-b014-66c49ac168f4/CESAR_Dvalle.jpg"
+            alt="César Diaz Del Valle"
+            loading="lazy"
+          >
+        </div>
+        <p class="team-role">Art Direction &amp; Photography</p>
+        <h3 class="team-name">César Diaz Del Valle</h3>
+        <p class="team-bio">Bilingual Art Director and Photographer with 20+ years creating compelling visual stories that elevate brands and drive impact — from newspaper design and global agencies to humanitarian missions and retail campaigns. César specializes in product and lifestyle photography and brand identity for purpose-driven organizations.</p>
+      </li>
+      <li class="team-member">
+        <div class="team-photo">
+          <img
+            src="https://images.squarespace-cdn.com/content/v1/68e1646e70eecc6c8deb6b4d/2a87acbe-dda7-47bf-bd09-33ada7197ff6/KOHara+Headshot.jpeg"
+            alt="Kirstie O'Hara"
+            loading="lazy"
+          >
+        </div>
+        <p class="team-role">Social Media &amp; Client Outreach</p>
+        <h3 class="team-name">Kirstie O'Hara</h3>
+        <p class="team-bio">Kirstie creates digital content that helps churches share their story in a way that feels authentic, engaging, and rooted in community. With 6+ years in content and digital strategy, she is passionate about work that connects people to the life of the Church and invites them into something deeper.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- CTA BAND -->
+  <div class="cta-band">
+    <p class="section-label">Ready to begin?</p>
+    <h2>Let us help you reach<br>beyond the four walls.</h2>
+    <a href="https://ctct.me/archgate-media" class="cta-btn">Get Started</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <a href="index.html" class="footer-logo">
+      <img src="https://images.squarespace-cdn.com/content/v1/68e1646e70eecc6c8deb6b4d/d756eb36-0b9f-4ae5-9a39-b965d0ba336c/ArchGateMedia_Logo.png?format=300w" alt="Archgate Media">
+    </a>
+    <p class="footer-tagline">Inspiring your people. Elevating your mission.</p>
+    <p class="footer-copy">&copy; 2025 Archgate Media</p>
+  </footer>
+
+</body>
+</html>
